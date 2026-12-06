@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MarketSignal | App</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b0124f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23b0124f%22/><path d=%22M12 45l14-14 10 8 16-20%22 fill=%22none%22 stroke=%22%23c4ede7%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<style>
+:root{--bg:#fbf7f4;--card:#ffffff;--tx:#2b1f25;--mu:#6b5a62;--ac:#b0124f;--bd:#eadfe0;--ok:#0b7a78;--wn:#b0124f;--bar:#c4ede7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1418;--card:#281d23;--tx:#f8eef1;--mu:#bba8b0;--ac:#ff8db7;--bd:#3d2c34;--ok:#7fdad2;--wn:#ff8db7;--bar:#1f4a48;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1418;--card:#281d23;--tx:#f8eef1;--mu:#bba8b0;--ac:#ff8db7;--bd:#3d2c34;--ok:#7fdad2;--wn:#ff8db7;--bar:#1f4a48;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+html[dir="rtl"] body{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic','Plus Jakarta Sans',sans-serif;line-height:2}
+html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] button,html[dir="rtl"] .btn{font-family:'Noto Sans Arabic','Plus Jakarta Sans',sans-serif;line-height:1.6}
+main{max-width:1320px;margin:0 auto;padding:clamp(12px,3vw,32px) clamp(12px,3vw,32px) 48px}
+h1{font:700 2rem/1.1 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;margin:0 0 8px;color:var(--ac);display:inline-block;border-bottom:4px solid var(--bar);padding-bottom:4px}
+h2{font:600 1.25rem/1.3 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;margin:30px 0 12px;padding-inline-start:12px;border-inline-start:4px solid var(--ac)}
+html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:'Noto Sans Arabic','Plus Jakarta Sans',sans-serif;line-height:1.5}
+.sub{color:var(--mu);margin:0 0 18px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(176,18,79,.07)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn,select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px}
+button,.btn{cursor:pointer;background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button.ghost,.btn.ghost{background:transparent;color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=file]{display:none}
+.form input,.form select{flex:1 1 140px;min-width:0}
+.form input[hidden]{display:none}
+.hint{color:var(--mu);font-size:.85rem;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat b{display:block;font:700 2.3rem/1.1 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:var(--ac)}
+.stat span{color:var(--mu);font-size:.85rem}
+.stat{border-top:4px solid var(--ok)}
+.ins{border-inline-start:4px solid var(--ok)}
+.ins.wn{border-inline-start-color:var(--wn)}
+.ins p{margin:0 0 8px}
+.tag{display:inline-block;font-size:.78rem;padding:3px 10px;border-radius:99px;background:var(--bar);color:var(--tx);border:0}
+.bn{display:grid;grid-template-columns:minmax(110px,1.3fr) 3fr 56px;gap:10px;align-items:center;padding:6px 0;font-size:.92rem}
+.track{background:var(--bd);border-radius:4px;height:12px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-inline-end:3px solid var(--ok)}
+.cv{text-align:end;font-weight:600}
+.bn.wk{grid-template-columns:minmax(90px,1fr) 3fr 64px}
+.banner{background:var(--bar);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.9rem}
+.err{color:var(--wn);margin:8px 0 0;font-size:.9rem;font-weight:600}
+.err:empty{display:none}
+.scroll{overflow-x:auto}
+.tl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
+.tl .nm{flex:1 1 100%}
+.ct{display:flex;align-items:center;gap:6px}
+.ct span{color:var(--mu);font-size:.85rem;min-width:58px}
+.ct button{padding:0;width:38px;height:38px;border-radius:50%;font-size:1.2rem;line-height:1}
+.ct b{min-width:28px;text-align:center;font-size:1.15rem}
+button:disabled{opacity:.4;cursor:not-allowed}
+details summary{cursor:pointer;color:var(--ac);font-weight:600}
+.mc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
+.mc a{color:var(--ac)}
+.mc select{margin-inline-start:auto}
+.hero{background:linear-gradient(160deg,#8e0e40,#b0124f);color:#fff;border-radius:16px;padding:26px 22px 22px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:#c4ede7;opacity:.22}
+.hero>*{position:relative}
+.hero h1{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem)}
+.hero .sub{color:#fff;margin:6px 0 16px;max-width:58ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{background:#c4ede7;color:#2b1f25;border-radius:99px;padding:5px 13px;font-size:.88rem;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#7d0e3b}}
+:root[data-theme="dark"] .hero{background:#7d0e3b}
+.vc{padding:16px 18px}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.vh b{font:700 1.1rem/1.3 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+html[dir="rtl"] .vh b{font-family:'Noto Sans Arabic','Plus Jakarta Sans',sans-serif}
+.pill{font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:99px}
+.pill.more{background:var(--ok);color:var(--bg)}
+.pill.test{background:var(--bar);color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pill.hold{background:var(--ac);color:var(--bg)}
+.pill.keep{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pill.wait{background:transparent;color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--bd)}
+button:not(:disabled):hover,.btn:hover{filter:brightness(1.08)}
+.layout{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;align-items:start}
+.layout>*{min-width:0}
+#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-content:start}
+#out>*{grid-column:1/-1;margin:0}
+#out>.vc{grid-column:auto}
+#out>h2{margin-top:18px}
+.stats .card{margin:0}
+.tl .nm{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.plan{border:0;background:var(--card);background:linear-gradient(150deg,var(--card),color-mix(in srgb,var(--bar) 45%,var(--card)));box-shadow:0 8px 28px -14px rgba(176,18,79,.35);padding:18px 20px}
+.planHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.planHead b{font-size:1.15rem}
+.planRow{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--bd)}
+.planRow .pill{flex:0 0 auto;min-width:118px;text-align:center}
+.planAct{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.planAct .btn{text-decoration:none;background:#1f8f55;border-color:#1f8f55;color:#fff}
+.del{padding:4px 11px;background:transparent;color:var(--mu);border-color:var(--bd);font-size:1rem;line-height:1.2;font-weight:600}
+.csvRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;background:var(--tx);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.toast[hidden]{display:none}
+.toast button{background:var(--bar);color:#2b1f25;border-color:var(--bar);padding:6px 14px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.layout>aside{display:contents}.layout>section{order:1}#tally{order:2}aside>details{order:3}}
+</style></head>
+<body><main>
+<div class="hero">
+ <a id="backHome" href="index.html" style="color:#fff;font-size:.85rem;text-decoration:none;display:inline-block;margin-bottom:10px">&larr; Back to home</a><br>
+ <h1>MarketSignal</h1>
+ <p class="sub" id="sub"></p>
+ <div class="steps" id="stepsBar"><span>1. Add your products</span><span>2. Tap Asked and Bought</span><span>3. Get your decision</span></div>
+</div>
+
+<div class="layout"><aside>
+<div class="card">
+ <div class="row">
+  <button id="bSample">Try sample data</button>
+  <button class="ghost" id="bClear">Clear</button>
+  <select id="lang" aria-label="Language">
+   <option value="en">English</option>
+   <option value="ur">Roman Urdu</option>
+   <option value="ur_pk">اردو (Urdu)</option>
+  </select>
+ </div>
+ <p class="hint" id="formHint"></p>
+ <div class="row form" style="margin-top:10px">
+  <input id="fp" maxlength="80" placeholder="Product" aria-label="Product">
+  <select id="fc" aria-label="Category"></select>
+  <input id="fcCustom" maxlength="60" placeholder="Custom category" aria-label="Custom category" hidden>
+  <input id="fr" type="number" min="0" step="any" placeholder="Price (PKR)" aria-label="Price">
+  <button id="bAdd">Add product</button>
+ </div>
+ <p class="err" id="msg" role="status" aria-live="polite"></p>
+</div>
+
+<div id="tally"></div>
+<details class="card">
+ <summary id="csvSum">Have a spreadsheet? Upload it instead</summary>
+ <p class="hint" id="csvHint"></p>
+ <div class="csvRow">
+  <label class="btn ghost" for="file" id="csvBtn">Choose CSV file</label>
+  <button class="ghost" id="bExport">Download my data (CSV)</button>
+ </div>
+ <input id="file" type="file" accept=".csv,text/csv">
+</details>
+</aside><section><div id="out"></div></section></div>
+
+<p class="hint" id="footHint"></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<script>
+(function(){
+"use strict";
+
+let rows=[],prods=[],trends=Object.create(null),lang="en",sample=false;
+const VALID_LANGS=new Set(["en","ur","ur_pk"]);
+const MAX_CSV_BYTES=5*1024*1024;
+const $=s=>document.querySelector(s);
+
+const I18N={
+ back:{en:"← Back to home",ur:"← Home par wapas",ur_pk:"→ ہوم پیج پر واپس"},
+ tagline:{
+  en:"Turn enquiries and sales into clear decisions.",
+  ur:"Enquiries aur sales se saaf faisle karein.",
+  ur_pk:"پوچھ گچھ اور فروخت سے واضح فیصلے کریں۔"
+ },
+ steps:{
+  en:["1. Add your products","2. Tap Asked and Bought","3. Get your decision"],
+  ur:["1. Apne products daalein","2. Poocha aur Khareeda dabayein","3. Apna faisla dekhein"],
+  ur_pk:["1. اپنی مصنوعات شامل کریں","2. پوچھا اور خریدا پر ٹیپ کریں","3. اپنا فیصلہ دیکھیں"]
+ },
+ sampleBtn:{en:"Try sample data",ur:"Sample data try karein",ur_pk:"نمونہ ڈیٹا آزمائیں"},
+ clearBtn:{en:"Clear",ur:"Saaf karein",ur_pk:"صاف کریں"},
+ addBtn:{en:"Add product",ur:"Product shamil karein",ur_pk:"شامل کریں"},
+ formHint:{
+  en:"<b>Step 1:</b> add each product you sell. <b>Step 2:</b> tap + every time someone asks about it or buys it, like a tally in your notebook. If someone asks and then buys, tap both.",
+  ur:"<b>Step 1:</b> apna har product daalein. <b>Step 2:</b> jab bhi koi pooche ya khareede, + dabayein, bilkul notebook ki ginti ki tarah. Agar koi pooch kar khareed le, to dono dabayein.",
+  ur_pk:"<b>مرحلہ 1:</b> اپنی ہر فروخت ہونے والی چیز شامل کریں۔ <b>مرحلہ 2:</b> جب بھی کوئی پوچھے یا خریدے تو + دبائیں، بالکل کاپی میں حساب رکھنے کی طرح۔ اگر کوئی پوچھ کر خرید لے تو دونوں دبائیں۔"
+ },
+ ownLbl:{en:"Your enquiries",ur:"Aap ki enquiries",ur_pk:"آپ کی پوچھ گچھ"},
+ ownTip:{en:"Last 14 days / the 14 days before",ur:"Pichle 14 din / us se pehle ke 14 din",ur_pk:"پچھلے 14 دن / اس سے پہلے کے 14 دن"},
+ secWeeks:{en:"Week by week",ur:"Hafta wari",ur_pk:"ہفتہ وار"},
+ thisWeek:{en:"Last 7 days",ur:"Pichle 7 din",ur_pk:"پچھلے 7 دن"},
+ weeksHint:{
+  en:"Bar = enquiries that week. Numbers = enquiries / sales. Each tap is dated, so trends build up as you keep counting.",
+  ur:"Bar = us hafte ki enquiries. Number = enquiries / sales. Har tap ki tareekh save hoti hai, is liye ginti jari rakhne se trend banta hai.",
+  ur_pk:"بار = اس ہفتے کی پوچھ گچھ۔ نمبر = پوچھ گچھ / فروخت۔ ہر ٹیپ کی تاریخ محفوظ ہوتی ہے، اس لیے گنتی جاری رکھنے سے رجحان بنتا ہے۔"
+ },
+ noDates:{
+  en:"Your taps are dated from now on. After a couple of weeks you’ll see whether enquiries are rising or falling here.",
+  ur:"Ab se har tap ki tareekh save hogi. Do hafte baad yahan nazar aayega ke enquiries barh rahi hain ya kam ho rahi hain.",
+  ur_pk:"اب سے ہر ٹیپ کی تاریخ محفوظ ہوگی۔ دو ہفتوں بعد یہاں نظر آئے گا کہ پوچھ گچھ بڑھ رہی ہے یا کم ہو رہی ہے۔"
+ },
+ planTitle:{en:"This week’s plan",ur:"Is hafte ka plan",ur_pk:"اس ہفتے کا منصوبہ"},
+ planBasis:{en:"Based on {e} enquiries and {s} sales.",ur:"{e} enquiries aur {s} sales ki buniyad par.",ur_pk:"{e} پوچھ گچھ اور {s} فروخت کی بنیاد پر۔"},
+ shareWa:{en:"Share on WhatsApp",ur:"WhatsApp par bhejein",ur_pk:"واٹس ایپ پر بھیجیں"},
+ copy:{en:"Copy",ur:"Copy karein",ur_pk:"کاپی کریں"},
+ copied:{en:"Plan copied. Paste it anywhere.",ur:"Plan copy ho gaya. Kahin bhi paste karein.",ur_pk:"منصوبہ کاپی ہو گیا۔ کہیں بھی پیسٹ کریں۔"},
+ exportBtn:{en:"Download my data (CSV)",ur:"Apna data download karein (CSV)",ur_pk:"اپنا ڈیٹا ڈاؤن لوڈ کریں (CSV)"},
+ undo:{en:"Undo",ur:"Wapas karein",ur_pk:"واپس کریں"},
+ cleared:{en:"All data cleared.",ur:"Sara data saaf ho gaya.",ur_pk:"تمام ڈیٹا صاف ہو گیا۔"},
+ imported:{en:"Spreadsheet imported. Your previous data was replaced.",ur:"Spreadsheet import ho gayi. Pichla data badal diya gaya.",ur_pk:"اسپریڈشیٹ شامل ہو گئی۔ پچھلا ڈیٹا تبدیل کر دیا گیا۔"},
+ removed:{en:"Removed {p}.",ur:"{p} hata diya gaya.",ur_pk:"{p} ہٹا دیا گیا۔"},
+ restored:{en:"Restored.",ur:"Wapas aa gaya.",ur_pk:"بحال ہو گیا۔"},
+ removeLbl:{en:"Remove {p}",ur:"{p} hatayein",ur_pk:"{p} ہٹائیں"},
+ minus:{en:"minus one",ur:"aik kam",ur_pk:"ایک کم"},
+ plus:{en:"plus one",ur:"aik zyada",ur_pk:"ایک زیادہ"},
+ phProd:{en:"Product",ur:"Product ka naam",ur_pk:"مصنوعات کا نام"},
+ phCat:{en:"Select category",ur:"Category chunein",ur_pk:"زمرہ منتخب کریں"},
+ phCustomCat:{en:"Enter custom category",ur:"Apni category likhein",ur_pk:"اپنا زمرہ لکھیں"},
+ customOpt:{en:"Other (Custom)...",ur:"Koi aur (Custom)...",ur_pk:"دیگر (اپنا لکھیں)..."},
+ phPrice:{en:"Price (PKR)",ur:"Qeemat (PKR)",ur_pk:"قیمت (PKR)"},
+ csvSum:{en:"Spreadsheet: upload or back up your data",ur:"Spreadsheet: upload ya backup karein",ur_pk:"اسپریڈشیٹ: اپ لوڈ یا بیک اپ کریں"},
+ csvHint:{
+  en:"Upload a CSV with columns: product, category, price, type (enquiry or sale), and optionally date (YYYY-MM-DD, time optional). Download saves everything in the same format, so you can keep a backup or move to another phone.",
+  ur:"CSV upload karein jis mein ye columns hon: product, category, price, type (enquiry ya sale), aur chahein to date (YYYY-MM-DD). Download sab kuch isi format mein save karta hai, taake backup rahe ya doosre phone par le ja sakein.",
+  ur_pk:"ایسی CSV اپ لوڈ کریں جس میں یہ کالم ہوں: product, category, price, type (enquiry یا sale)، اور چاہیں تو date (YYYY-MM-DD)۔ ڈاؤن لوڈ ہر چیز اسی فارمیٹ میں محفوظ کرتا ہے، تاکہ بیک اپ رہے یا دوسرے فون پر منتقل کر سکیں۔"
+ },
+ csvBtn:{en:"Choose CSV file",ur:"CSV file chunein",ur_pk:"CSV فائل منتخب کریں"},
+ footHint:{
+  en:"Insights use only this seller’s own data. They are early signals, not market predictions.",
+  ur:"Nataij sirf is seller ke apne data par mabni hain. Yeh shuruaati ishare hain, market ki peshangoi nahi.",
+  ur_pk:"یہ نتائج صرف آپ کے اپنے ڈیٹا پر مبنی ہیں۔ یہ ابتدائی اشارے ہیں، مارکیٹ کی پیش گوئی نہیں۔"
+ },
+ noData:{
+  en:"No data yet. Add your first product above, or try the sample data.",
+  ur:"Abhi koi data nahi. Upar apna pehla product daalein, ya sample data try karein.",
+  ur_pk:"ابھی کوئی ڈیٹا موجود نہیں ہے۔ اوپر اپنی پہلی پروڈکٹ شامل کریں، یا نمونہ ڈیٹا آزمائیں۔"
+ },
+ sampleBanner:{
+  en:"Sample data for an imaginary seller. Not real sales.",
+  ur:"Ek farzi seller ka sample data. Asal sales nahi.",
+  ur_pk:"یہ ایک فرضی دکاندار کا نمونہ ڈیٹا ہے۔ حقیقی فروخت نہیں۔"
+ },
+ enquiries:{en:"Enquiries",ur:"Enquiries",ur_pk:"پوچھ گچھ"},
+ sales:{en:"Sales",ur:"Sales",ur_pk:"فروخت"},
+ convRate:{en:"Enquiries that became sales",ur:"Enquiries jo sale bani",ur_pk:"پوچھ گچھ جو فروخت بنی"},
+ secDecide:{en:"What to make next",ur:"Agla kya banayein",ur_pk:"آگے کس پر توجہ دیں"},
+ secInsights:{en:"Worth a closer look",ur:"Ghaur karne wali baatein",ur_pk:"قابلِ غور باتیں"},
+ need8:{
+  en:"Nothing unusual right now. Notes appear here when a price range, a single product or a quiet item needs a closer look.",
+  ur:"Abhi koi khaas baat nahi. Jab kisi qeemat, kisi product ya khamosh item par dhyan dena ho, to yahan note aayega.",
+  ur_pk:"ابھی کوئی خاص بات نہیں۔ جب کسی قیمت، کسی پروڈکٹ یا خاموش آئٹم پر توجہ کی ضرورت ہو تو یہاں نوٹ آئے گا۔"
+ },
+ secCat:{en:"By category",ur:"Category ke hisaab se",ur_pk:"زمرے کے لحاظ سے"},
+ barHint:{
+  en:"Bar = enquiries. Number = % that became sales. Brackets = enquiries / sales.",
+  ur:"Bar = enquiries. Number = sale banne wali %. Bracket = enquiries / sales.",
+  ur_pk:"بار = پوچھ گچھ۔ نمبر = فروخت میں تبدیلی کا فیصد۔ قوسین = پوچھ گچھ / فروخت۔"
+ },
+ secPrice:{en:"By price range",ur:"Qeemat ke hisaab se",ur_pk:"قیمت کے لحاظ سے"},
+ secMarket:{en:"Market check (optional)",ur:"Market check (ikhtiyari)",ur_pk:"مارکیٹ کا جائزہ (اختیاری)"},
+ yourProds:{en:"Your products",ur:"Aap ke products",ur_pk:"آپ کی مصنوعات"},
+ newTag:{en:"New: too early to judge",ur:"Naya: abhi faisla jaldi hai",ur_pk:"نیا: ابھی فیصلہ جلدی ہے"},
+ asked:{en:"Asked",ur:"Poocha",ur_pk:"پوچھا"},
+ bought:{en:"Bought",ur:"Khareeda",ur_pk:"خریدا"},
+ sampleNote:{
+  en:"Sample mode: try tapping + and − to see the verdicts change. Add your own product or press Clear to start fresh.",
+  ur:"Sample mode: + aur − daba kar dekhein faisle kaise badalte hain. Shuru karne ke liye apna product daalein ya Clear dabayein.",
+  ur_pk:"نمونہ موڈ: + اور − دبا کر دیکھیں فیصلے کیسے بدلتے ہیں۔ نئے سرے سے شروع کرنے کے لیے اپنی پروڈکٹ شامل کریں یا صاف کریں دبائیں۔"
+ },
+ openTrends:{en:"Open Google Trends",ur:"Google Trends kholein",ur_pk:"گوگل ٹرینڈز کھولیں"},
+ notChecked:{en:"Not checked",ur:"Check nahi kiya",ur_pk:"چیک نہیں کیا"},
+ trendHint:{
+  en:"Open Google Trends (Pakistan), look at the last 3 months, then pick what you see. Rising interest is not the same as sales, so use it as a second opinion.",
+  ur:"Google Trends (Pakistan) kholein, pichle 3 mahine dekhein, phir jo nazar aaye wo chunein. Barhti dilchaspi ka matlab sales nahi, isay dusri raaye samjhein.",
+  ur_pk:"گوگل ٹرینڈز (پاکستان) کھولیں، پچھلے 3 ماہ دیکھیں، اور جو نظر آئے منتخب کریں۔ بڑھتی ہوئی دلچسپی کا مطلب لازمی فروخت نہیں، اسے دوسری رائے سمجھیں۔"
+ },
+ marketLbl:{en:"Market",ur:"Market",ur_pk:"مارکیٹ"},
+ errFill:{
+  en:"Fill in product, category and a valid price first.",
+  ur:"Pehle product, category aur sahi qeemat daalein.",
+  ur_pk:"پہلے مصنوعات کا نام، زمرہ اور درست قیمت درج کریں۔"
+ },
+ errPrice:{
+  en:"Price must be 0 or higher and a valid number.",
+  ur:"Qeemat 0 ya is se zyada sahi number honi chahiye.",
+  ur_pk:"قیمت صفر یا اس سے زیادہ درست عدد ہونی چاہیے۔"
+ },
+ errDup:{
+  en:"You already added this product.",
+  ur:"Yeh product aap pehle hi shamil kar chuke hain.",
+  ur_pk:"آپ یہ پروڈکٹ پہلے ہی شامل کر چکے ہیں۔"
+ },
+ errFileType:{
+  en:"Please select a valid .csv file.",
+  ur:"Baraye meharbani sahi .csv file chunein.",
+  ur_pk:"براہِ کرم ایک درست CSV فائل منتخب کریں۔"
+ },
+ errFileSize:{
+  en:"File is too large (max 5 MB).",
+  ur:"File bohat bari hai (zyada se zyada 5 MB).",
+  ur_pk:"فائل بہت بڑی ہے (زیادہ سے زیادہ 5 MB)۔"
+ },
+ errFileRead:{
+  en:"Could not read that file. Please try another CSV.",
+  ur:"Yeh file parhi nahi ja saki. Koi aur CSV try karein.",
+  ur_pk:"یہ فائل پڑھی نہیں جا سکی۔ براہِ کرم کوئی دوسری CSV فائل آزمائیں۔"
+ },
+ errCsvCols:{
+  en:"Couldn’t read that file. The first row must have: product, category, price, type.",
+  ur:"File parhi nahi ja saki. Pehli line mein product, category, price, type hona zaroori hai.",
+  ur_pk:"فائل پڑھی نہیں جا سکی۔ پہلی قطار میں product, category, price, type ہونا ضروری ہے۔"
+ },
+ errStorage:{
+  en:"Could not save to browser storage (private mode or storage full). Changes work in this session only.",
+  ur:"Browser storage mein save nahi ho saka. Tabdeeli sirf abhi ke session mein rahegi.",
+  ur_pk:"براؤزر اسٹوریج میں محفوظ نہیں ہو سکا۔ تبدیلیاں صرف اس سیشن تک رہیں گی۔"
+ },
+ errCorrupt:{
+  en:"Saved data was unreadable and has been reset safely.",
+  ur:"Purana saved data kharab tha, is liye reset kar diya gaya hai.",
+  ur_pk:"محفوظ شدہ ڈیٹا خراب تھا، اس لیے اسے محفوظ طریقے سے ری سیٹ کر دیا گیا ہے۔"
+ },
+ csvSkipped:{
+  en:"{n} invalid row(s) skipped.",
+  ur:"{n} ghalat line(s) chhor di gayin.",
+  ur_pk:"{n} غلط قطاریں چھوڑ دی گئیں۔"
+ },
+ errUnexpected:{
+  en:"Something went wrong while updating the screen. Please check your input or Clear data.",
+  ur:"Screen update karte waqt masla aaya. Input check karein ya Clear dabayein.",
+  ur_pk:"اسکرین اپ ڈیٹ کرتے وقت کچھ غلط ہو گیا۔ اپنا ڈیٹا چیک کریں یا صاف کریں دبائیں۔"
+ }
+};
+
+const CATEGORIES=[
+ {k:"Kurti",en:"Kurti",ur:"Kurti",ur_pk:"کرتی"},
+ {k:"Embroidered two-piece",en:"Embroidered two-piece",ur:"Embroidered two-piece",ur_pk:"کڑھائی والا ٹو پیس"},
+ {k:"Plain two-piece",en:"Plain two-piece",ur:"Plain two-piece",ur_pk:"سادہ ٹو پیس"},
+ {k:"Co-ord set",en:"Co-ord set",ur:"Co-ord set",ur_pk:"کو آرڈ سیٹ"},
+ {k:"Dupatta",en:"Dupatta",ur:"Dupatta",ur_pk:"دوپٹہ"},
+ {k:"Unstitched fabric",en:"Unstitched fabric",ur:"Unstitched kapra",ur_pk:"ان سلا کپڑا"},
+ {k:"Footwear & Bags",en:"Footwear & Bags",ur:"Jootay aur Bags",ur_pk:"جوتے اور بیگز"},
+ {k:"Jewelry & Accessories",en:"Jewelry & Accessories",ur:"Jewelry aur Accessories",ur_pk:"زیورات اور اسیسریز"},
+ {k:"Skincare & Beauty",en:"Skincare & Beauty",ur:"Skincare aur Beauty",ur_pk:"اسکن کیئر اور بیوٹی"},
+ {k:"Home & Decor",en:"Home & Decor",ur:"Ghar aur Sajawat",ur_pk:"گھر اور سجاوٹ"},
+ {k:"Handmade & Crafts",en:"Handmade & Crafts",ur:"Dastkari / Handmade",ur_pk:"دستکاری اور ہینڈ میڈ"},
+ {k:"Food & Bakery",en:"Food & Bakery",ur:"Khana aur Bakery",ur_pk:"خوراک اور بیکری"},
+ {k:"Stationery & Gifts",en:"Stationery & Gifts",ur:"Stationery aur Tohfe",ur_pk:"اسٹیشنری اور تحائف"},
+ {k:"Electronics & Gadgets",en:"Electronics & Gadgets",ur:"Electronics aur Gadgets",ur_pk:"الیکٹرانکس اور گیجٹس"}
+];
+const CAT_MAP=new Map(CATEGORIES.map(c=>[c.k,c]));
+
+const T=(obj)=>typeof obj==="string"?obj:(obj[lang]||obj.en);
+const catLabel=k=>{const f=CAT_MAP.get(k);return f?T(f):k};
+const pct=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
+const pk=n=>{const v=Number.isFinite(n)?Math.round(n):0;return lang==="ur_pk"?v.toLocaleString("en-US")+" روپے":"PKR "+v.toLocaleString("en-US")};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const SAMPLE=[
+ // [product, category, price, enquiries, sales, shape of the last 8 weeks]
+ ["Embroidered Lawn 2-Piece","Embroidered two-piece",4500,28,5,"down"],
+ ["Embroidered Chiffon 2-Piece","Embroidered two-piece",6500,22,3,"down"],
+ ["Plain Cotton 2-Piece","Plain two-piece",3000,15,7,"even"],
+ ["Printed Kurti","Kurti",2200,14,9,"up"],
+ ["Plain Kurti","Kurti",1800,8,5,"up"],
+ ["Bridal Dupatta","Dupatta",7500,6,1,"even"]
+];
+// Spread n taps over the last 56 days: "up" bunches them recently, "down" bunches them earlier.
+function sampleDates(n,shape){
+ const now=Date.now(),out=[];
+ for(let i=0;i<n;i++){
+  const u=(i+0.5)/n;
+  const ago=shape==="up"?56*u*u:shape==="down"?56*Math.sqrt(u):56*u;
+  out.push(now-ago*DAY-((i*7919)%600)*60000);
+ }
+ return out;
+}
+
+function say(m){
+ const el=$("#msg");
+ if(el)el.textContent=m||"";
+}
+
+function save(){
+ try{
+  localStorage.setItem("ms",JSON.stringify({rows,prods,trends,sample,lang}));
+ }catch(e){
+  console.warn("Storage save failed:",e);
+  say(T(I18N.errStorage));
+ }
+}
+
+/* ---------- Dates ---------- */
+const DAY=864e5;
+// dates between 2000 and one day in the future count as real
+const validDate=d=>typeof d==="number"&&Number.isFinite(d)&&d>946684800000&&d<Date.now()+DAY;
+const daysAgo=d=>(Date.now()-d)/DAY;
+// Compare enquiries in the last 14 days with the 14 days before that.
+function ownTrend(match){
+ let recent=0,prev=0;
+ for(const r of rows){
+  if(r.t!=="e"||!r.d||!match(r))continue;
+  const a=daysAgo(r.d);
+  if(a<14)recent++;else if(a<28)prev++;
+ }
+ let dir="";
+ if(recent+prev>=6){
+  if(recent-prev>=3&&recent>=prev*1.3)dir="up";
+  else if(prev-recent>=3&&recent<=prev*0.7)dir="down";
+  else dir="flat";
+ }
+ return{dir,recent,prev};
+}
+const p2=n=>String(n).padStart(2,"0");
+function isoDay(d){const x=new Date(d);return x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate());}
+function isoStamp(d){const x=new Date(d);return isoDay(d)+" "+p2(x.getHours())+":"+p2(x.getMinutes());}
+// Reads "2026-11-30" or "2026-11-30 14:05" (local time). A date with no time counts as midday.
+function parseDay(s){
+ const m=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(String(s||"").trim());
+ if(!m)return undefined;
+ const d=new Date(+m[1],+m[2]-1,+m[3],m[4]!==undefined?+m[4]:12,m[5]!==undefined?+m[5]:0).getTime();
+ return validDate(d)?d:undefined;
+}
+
+function cleanItem(x){
+ if(!x||typeof x!=="object")return null;
+ const p=typeof x.p==="string"?x.p.trim():"";
+ const c=typeof x.c==="string"?x.c.trim():"Other";
+ const pr=Number(x.pr);
+ if(!p||!Number.isFinite(pr)||pr<0)return null;
+ return{p:p.slice(0,80),c:(c||"Other").slice(0,60),pr};
+}
+
+function load(){
+ try{
+  const raw=localStorage.getItem("ms");
+  if(!raw)return;
+  const d=JSON.parse(raw);
+  if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("Invalid state");
+  if(VALID_LANGS.has(d.lang))lang=d.lang;
+  if(Array.isArray(d.rows)){
+   rows=d.rows.map(r=>{
+    const base=cleanItem(r);
+    if(!base||(r.t!=="e"&&r.t!=="s"))return null;
+    const out={...base,t:r.t};
+    if(validDate(r.d))out.d=r.d;
+    return out;
+   }).filter(Boolean);
+  }
+  if(Array.isArray(d.prods)){
+   prods=d.prods.map(cleanItem).filter(Boolean);
+  }
+  trends=Object.create(null);
+  if(d.trends&&typeof d.trends==="object"&&!Array.isArray(d.trends)){
+   for(const [k,v] of Object.entries(d.trends)){
+    if(v==="up"||v==="flat"||v==="down")trends[k]=v;
+   }
+  }
+  sample=!!d.sample;
+ }catch(e){
+  console.warn("Storage load failed:",e);
+  rows=[];prods=[];trends=Object.create(null);sample=false;
+  try{localStorage.removeItem("ms");}catch(_){}
+  say(T(I18N.errCorrupt));
+ }
+}
+
+function loadSample(){
+ rows=[];
+ SAMPLE.forEach(([p,c,pr,e,s,shape])=>{
+  sampleDates(e,shape).forEach(d=>rows.push({p,c,pr,t:"e",d}));
+  sampleDates(s,shape).forEach(d=>rows.push({p,c,pr,t:"s",d:d+3600000}));
+ });
+ rows.sort((a,b)=>a.d-b.d);
+ sample=true;
+ prods=[{p:"Printed Co-ord Set",c:"Co-ord set",pr:5200}];
+ trends=Object.create(null);
+ trends["Co-ord set"]="up";
+ say();save();render();
+}
+
+/* ---------- Undo ---------- */
+let undoSnap=null,undoTimer=0;
+const snap=()=>JSON.stringify({rows,prods,trends,sample});
+function hideToast(){
+ clearTimeout(undoTimer);
+ const t=$("#toast");if(t)t.hidden=true;
+ undoSnap=null;
+}
+function offerUndo(before,msg){
+ undoSnap=before;
+ $("#toastMsg").textContent=msg;
+ $("#toastUndo").textContent=T(I18N.undo);
+ $("#toastUndo").hidden=false;
+ $("#toast").hidden=false;
+ clearTimeout(undoTimer);
+ undoTimer=setTimeout(hideToast,8000);
+}
+function doUndo(){
+ if(!undoSnap)return;
+ const d=JSON.parse(undoSnap);
+ rows=d.rows;prods=d.prods;sample=d.sample;
+ trends=Object.create(null);Object.assign(trends,d.trends||{});
+ hideToast();save();render();
+ $("#toastMsg").textContent=T(I18N.restored);
+ $("#toastUndo").hidden=true;$("#toast").hidden=false;
+ undoTimer=setTimeout(hideToast,2500);
+}
+
+/* ---------- Export ---------- */
+function csvCell(v){
+ let s=String(v);
+ if(/^[=+\-@\t\r]/.test(s))s="'"+s; // stop spreadsheet formula injection
+ return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function exportCSV(){
+ syncProds();
+ const lines=[["product","category","price","type","date"]];
+ const tallied=new Set(rows.map(r=>r.p));
+ prods.forEach(x=>{if(!tallied.has(x.p))lines.push([x.p,x.c,x.pr,"product",""]);});
+ rows.forEach(r=>lines.push([r.p,r.c,r.pr,r.t==="s"?"sale":"enquiry",r.d?isoStamp(r.d):""]));
+ const csv="﻿"+lines.map(l=>l.map(csvCell).join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=url;a.download="marketsignal-"+new Date().toISOString().slice(0,10)+".csv";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function splitCSVLine(line){
+ const out=[];let cur="",inQ=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(ch==='"'){
+   if(inQ&&line[i+1]==='"'){cur+='"';i++;}
+   else inQ=!inQ;
+  }else if(ch===","&&!inQ){
+   out.push(cur.trim());cur="";
+  }else{
+   cur+=ch;
+  }
+ }
+ out.push(cur.trim());
+ return out;
+}
+
+function parseCSV(txt){
+ if(typeof txt!=="string")return null;
+ const clean=txt.replace(/^\uFEFF/,"");
+ const L=clean.split(/\r?\n/).filter(l=>l.trim());
+ if(L.length<2)return null;
+ const h=splitCSVLine(L[0]).map(x=>x.toLowerCase());
+ const ix=n=>h.indexOf(n);
+ const [ip,ic,ir,it]=["product","category","price","type"].map(ix);
+ const id=ix("date");
+ if([ip,ic,ir,it].some(i=>i<0))return null;
+ const parsed=[],items=[];let skipped=0;
+ for(let i=1;i<L.length;i++){
+  const c=splitCSVLine(L[i]);
+  const p=(c[ip]||"").trim().replace(/^'(?=[=+\-@])/,"");
+  const cat=(c[ic]||"Other").trim()||"Other";
+  const rawPr=(c[ir]||"").replace(/[^0-9.\-]/g,"");
+  const pr=parseFloat(rawPr);
+  const rawT=(c[it]||"").trim();
+  let t=null;
+  if(/^(s|sale|sales|sold|order|orders|purchase|bought)$/i.test(rawT))t="s";
+  else if(/^(e|enq|enquiry|enquiries|inquiry|inquiries|ask|asked)$/i.test(rawT))t="e";
+  else if(/^(p|product|item)$/i.test(rawT))t="p";
+  if(!p||!Number.isFinite(pr)||pr<0||!t){skipped++;continue;}
+  const item={p:p.slice(0,80),c:cat.slice(0,60),pr};
+  if(t==="p"){items.push(item);continue;}
+  const row={...item,t};
+  const d=id>=0?parseDay(c[id]):undefined;
+  if(d)row.d=d;
+  parsed.push(row);
+ }
+ return{rows:parsed,prods:items,skipped};
+}
+
+function grp(key){
+ const m=new Map();
+ rows.forEach(r=>{
+  const k=key(r);
+  let g=m.get(k);
+  if(!g){g={k,e:0,s:0};m.set(k,g);}
+  r.t==="s"?g.s++:g.e++;
+ });
+ return Array.from(m.values()).map(g=>({...g,cv:pct(g.s,g.e)}));
+}
+
+// Price ranges come from this seller's own prices: products split into a cheaper, middle and pricier third.
+let PB={cuts:[],names:[]};
+function makeBands(){
+ const vals=[...new Set(prods.map(x=>x.pr).concat(rows.map(r=>r.pr)))].sort((a,b)=>a-b);
+ const n=vals.length,cuts=[];
+ if(n>=3){cuts.push(vals[Math.ceil(n/3)],vals[Math.ceil(2*n/3)]);}
+ else if(n===2){cuts.push(vals[1]);}
+ const groups=Array.from({length:cuts.length+1},()=>[]);
+ vals.forEach(v=>groups[bandOf(v,cuts)].push(v));
+ PB={cuts,groups};
+}
+function bandOf(v,cuts){let i=0;while(i<cuts.length&&v>=cuts[i])i++;return i;}
+const band=r=>bandOf(r.pr,PB.cuts);
+function bandName(i){
+ const g=PB.groups&&PB.groups[i];
+ if(!g||!g.length)return"";
+ const f=v=>Math.round(v).toLocaleString("en-US"),lo=g[0],hi=g[g.length-1];
+ if(lang==="ur_pk")return lo===hi?`${f(lo)} روپے`:`${f(lo)} تا ${f(hi)} روپے`;
+ return lo===hi?`PKR ${f(lo)}`:`PKR ${f(lo)}–${f(hi)}`;
+}
+
+// ---- steadier verdicts ----
+// A category only counts as clearly above or below the shop average when the gap is bigger than
+// ordinary chance would explain (one standard error). With few enquiries that "close to average"
+// zone is wide, so one or two sales can't flip the advice; as enquiries grow it narrows.
+function shopRate(){const E=rows.filter(r=>r.t==="e").length,S=rows.length-E;return E?Math.min(1,S/E):0;}
+function standing(g,rate){
+ const p=Math.min(g.s,g.e)/g.e;
+ const se=Math.sqrt(Math.max(rate*(1-rate),0.04)/g.e);
+ const z=(p-rate)/se;
+ return z>=1?"above":z<=-1?"below":"near";
+}
+
+function conf(n){
+ if(n<20)return T({
+  en:"Very early signal (under 20 enquiries)",
+  ur:"Bohat shuruaati ishara (20 se kam enquiries)",
+  ur_pk:"بہت ابتدائی اشارہ (20 سے کم پوچھ گچھ)"
+ });
+ if(n<50)return T({
+  en:"Early signal",
+  ur:"Shuruaati ishara",
+  ur_pk:"ابتدائی اشارہ"
+ });
+ return T({
+  en:"Fairly reliable signal",
+  ur:"Kaafi qabil-e-aitmaad ishara",
+  ur_pk:"خاصا قابلِ اعتماد اشارہ"
+ });
+}
+
+function insights(){
+ const out=[];
+ // 1. Price: does one of the seller's price ranges convert much better?
+ const bs=grp(band).filter(g=>g.e>=8).sort((a,b)=>b.cv-a.cv);
+ if(bs.length>1){
+  const hi=bs[0],lo=bs[bs.length-1];
+  if(hi.cv-lo.cv>=10)out.push({n:hi.e+lo.e,w:0,
+   en:`Items priced ${bandName(hi.k)} convert at ${hi.cv}%, versus ${lo.cv}% for items priced ${bandName(lo.k)}. Price may be what stops buyers.`,
+   ur:`${bandName(hi.k)} wali cheezein ${hi.cv}% convert hoti hain, jabke ${bandName(lo.k)} wali sirf ${lo.cv}%. Ho sakta hai qeemat khareedaron ko rok rahi ho.`,
+   ur_pk:`${bandName(hi.k)} والی اشیا کی تبدیلی ${hi.cv}% ہے، جبکہ ${bandName(lo.k)} والی کی صرف ${lo.cv}% ہے۔ ممکن ہے قیمت خریداروں کو روک رہی ہو۔`});
+ }
+ // 2. Products with lots of questions but almost no buyers.
+ const byP=grp(r=>r.p);
+ const cold=byP.filter(g=>g.e>=8&&g.cv<=15);
+ if(cold.length)out.push({n:cold.reduce((a,g)=>a+g.e,0),w:1,
+  en:`Lots of interest but few buyers: ${cold.map(g=>g.k).join(", ")}. Check the price, photos and delivery details before producing more.`,
+  ur:`Dilchaspi bohat hai lekin khareedar kam: ${cold.map(g=>g.k).join(", ")}. Zyada banane se pehle qeemat, photos aur delivery ki tafseel check karein.`,
+  ur_pk:`دلچسپی زیادہ مگر خریدار کم: ${cold.map(g=>g.k).join("، ")}۔ مزید تیار کرنے سے پہلے قیمت، تصاویر اور ڈیلیوری کی تفصیلات چیک کریں۔`});
+ // 3. Two products in the same category performing very differently.
+ const pc=new Map();prods.forEach(x=>pc.set(x.p,x.c));
+ const byCat=new Map();
+ byP.filter(g=>g.e>=8).forEach(g=>{const c=pc.get(g.k);if(!byCat.has(c))byCat.set(c,[]);byCat.get(c).push(g);});
+ byCat.forEach((list,c)=>{
+  if(list.length<2)return;
+  list.sort((a,b)=>b.cv-a.cv);
+  const hi=list[0],lo=list[list.length-1];
+  if(hi.cv-lo.cv<20)return;
+  const cname=catLabel(c);
+  out.push({n:hi.e+lo.e,w:0,
+   en:`Within ${cname}, ${hi.k} converts at ${hi.cv}% but ${lo.k} only ${lo.cv}%. Look at what’s different (price, photos, design) and do more of what works.`,
+   ur:`${cname} mein ${hi.k} ${hi.cv}% convert hota hai lekin ${lo.k} sirf ${lo.cv}%. Dekhein farq kya hai (qeemat, photos, design) aur jo chal raha hai woh zyada karein.`,
+   ur_pk:`${cname} میں ${hi.k} کی تبدیلی ${hi.cv}% ہے مگر ${lo.k} کی صرف ${lo.cv}%۔ دیکھیں فرق کیا ہے (قیمت، تصاویر، ڈیزائن) اور جو چل رہا ہے وہ زیادہ کریں۔`});
+ });
+ // 4. Products that used to get asked about but have gone quiet.
+ const last=new Map(),cnt=new Map();
+ rows.forEach(r=>{if(r.t!=="e"||!r.d)return;cnt.set(r.p,(cnt.get(r.p)||0)+1);if(!last.has(r.p)||r.d>last.get(r.p))last.set(r.p,r.d);});
+ const quiet=[...last].filter(([p,d])=>cnt.get(p)>=5&&daysAgo(d)>=14).map(([p])=>p);
+ if(quiet.length)out.push({n:quiet.reduce((a,p)=>a+cnt.get(p),0),w:1,
+  en:`No new enquiries in the last 2 weeks for: ${quiet.join(", ")}. Post them again or refresh the photos.`,
+  ur:`Pichle 2 hafton mein in par koi nayi enquiry nahi aayi: ${quiet.join(", ")}. Inhein dobara post karein ya photos badlein.`,
+  ur_pk:`پچھلے 2 ہفتوں میں ان پر کوئی نئی پوچھ گچھ نہیں آئی: ${quiet.join("، ")}۔ انہیں دوبارہ پوسٹ کریں یا تصاویر تبدیل کریں۔`});
+ return out;
+}
+
+function bars(list,max,label){
+ return list.map(g=>`<div class="bn"><span>${esc(label(g))}</span><div class="track" title="${g.e}"><div class="fill" style="width:${max?g.e/max*100:0}%"></div></div><span class="cv">${g.cv}%</span></div>`).join("");
+}
+
+// Last 8 weeks as rolling 7-day blocks, newest first.
+function weeks(){
+ const W=8,list=Array.from({length:W},(_,i)=>({i,e:0,s:0}));
+ let dated=0;
+ rows.forEach(r=>{
+  if(!r.d)return;
+  const i=Math.floor(daysAgo(r.d)/7);
+  if(i<0||i>=W)return;
+  dated++;
+  r.t==="s"?list[i].s++:list[i].e++;
+ });
+ return dated?list:null;
+}
+function weekLabel(i){
+ if(i===0)return T(I18N.thisWeek);
+ const start=new Date(Date.now()-(i+1)*7*DAY+DAY);
+ try{return start.toLocaleDateString(lang==="ur_pk"?"ur-PK":"en-GB",{day:"numeric",month:"short"});}
+ catch(_){return isoDay(start.getTime());}
+}
+function weeksCard(){
+ const w=weeks();
+ if(!w)return `<div class="card"><p class="hint" style="margin:0">${esc(T(I18N.noDates))}</p></div>`;
+ const mx=Math.max(...w.map(x=>x.e),1);
+ return `<div class="card scroll">`+w.map(x=>`<div class="bn wk"><span>${esc(weekLabel(x.i))}</span><div class="track"><div class="fill" style="width:${x.e/mx*100}%"></div></div><span class="cv">${x.e} / ${x.s}</span></div>`).join("")+`<p class="hint">${esc(T(I18N.weeksHint))}</p></div>`;
+}
+
+function syncProds(){
+ const m=new Map();
+ prods.forEach(x=>m.set(x.p,x));
+ rows.forEach(r=>{if(!m.has(r.p))m.set(r.p,{p:r.p,c:r.c,pr:r.pr});});
+ prods=Array.from(m.values());
+}
+
+function renderTally(){
+ syncProds();
+ const el=$("#tally");
+ if(!prods.length){el.innerHTML="";return;}
+ const n=(p,t)=>rows.filter(r=>r.p===p&&r.t===t).length;
+ const cg=new Map();
+ grp(r=>r.c).forEach(g=>cg.set(g.k,g));
+ const nw=x=>{
+  if(n(x.p,"e")>=8)return"";
+  const g=cg.get(x.c);
+  const catNote=g&&g.e>=8?` <span class="hint">${esc(T({
+   en:`Its category converts at ${g.cv}%`,
+   ur:`Is category ki conversion ${g.cv}%`,
+   ur_pk:`اس زمرے کی تبدیلی ${g.cv}% ہے`
+  }))}</span>`:"";
+  return `<br><span class="tag">${esc(T(I18N.newTag))}</span>${catNote}`;
+ };
+ const delLbl=p=>T(I18N.removeLbl).replace("{p}",p);
+ el.innerHTML=`<div class="card"><b>${esc(T(I18N.yourProds))}</b>`+prods.map((x,i)=>`<div class="tl"><div class="nm"><div><b>${esc(x.p)}</b><br><span class="hint">${esc(catLabel(x.c))}, ${esc(pk(x.pr))}</span>${nw(x)}</div><button class="del" data-del="${i}" aria-label="${esc(delLbl(x.p))}" title="${esc(delLbl(x.p))}">×</button></div>`+[["e",T(I18N.asked)],["s",T(I18N.bought)]].map(([t,l])=>{const cnt=n(x.p,t);const disM=cnt<=0?"disabled":"";return `<div class="ct"><span>${esc(l)}</span><button ${disM} data-a="${t}-" data-i="${i}" aria-label="${esc(x.p+" · "+l+": "+T(I18N.minus))}">−</button><b>${cnt}</b><button data-a="${t}+" data-i="${i}" aria-label="${esc(x.p+" · "+l+": "+T(I18N.plus))}">+</button></div>`;}).join("")+`</div>`).join("")+(sample?`<p class="hint">${esc(T(I18N.sampleNote))}</p>`:"")+`</div>`;
+}
+
+const TL={
+ up:{en:"Rising",ur:"Barh raha hai",ur_pk:"بڑھ رہا ہے"},
+ flat:{en:"Steady",ur:"Mustaqil",ur_pk:"مستقل"},
+ down:{en:"Falling",ur:"Gir raha hai",ur_pk:"گر رہا ہے"}
+};
+const VD={
+ more:{en:"Make more",ur:"Zyada banayein",ur_pk:"مزید بنائیں"},
+ test:{en:"Small test batch",ur:"Chhoti test batch",ur_pk:"چھوٹی آزمائشی کھیپ"},
+ hold:{en:"Hold for now",ur:"Abhi rukein",ur_pk:"ابھی رک جائیں"},
+ wait:{en:"Too early",ur:"Abhi jaldi hai",ur_pk:"ابھی جلدی ہے"},
+ keep:{en:"Keep steady",ur:"Isi tarah jaari rakhein",ur_pk:"ایسے ہی جاری رکھیں"}
+};
+
+function cats2(){
+ syncProds();
+ const m=new Map();
+ grp(r=>r.c).forEach(g=>m.set(g.k,g));
+ [...new Set(prods.map(x=>x.c))].forEach(c=>{if(!m.has(c))m.set(c,{k:c,e:0,s:0,cv:0});});
+ return Array.from(m.values()).sort((a,b)=>b.e-a.e);
+}
+
+// Wording for where a trend came from: the Google Trends check, or the seller's own last 2 weeks.
+const TP={
+ market:{
+  up:{en:"market interest is rising",ur:"market mein dilchaspi barh rahi hai",ur_pk:"مارکیٹ میں دلچسپی بڑھ رہی ہے"},
+  down:{en:"market interest is falling",ur:"market mein dilchaspi gir rahi hai",ur_pk:"مارکیٹ میں دلچسپی کم ہو رہی ہے"}
+ },
+ own:{
+  up:{en:"your enquiries are rising (last 2 weeks)",ur:"aap ki enquiries barh rahi hain (pichle 2 hafte)",ur_pk:"آپ کی پوچھ گچھ بڑھ رہی ہے (پچھلے 2 ہفتے)"},
+  down:{en:"your enquiries are falling (last 2 weeks)",ur:"aap ki enquiries kam ho rahi hain (pichle 2 hafte)",ur_pk:"آپ کی پوچھ گچھ کم ہو رہی ہے (پچھلے 2 ہفتے)"}
+ }
+};
+
+function decide(){
+ const E=rows.filter(r=>r.t==="e").length,avg=pct(rows.length-E,E),rate=shopRate();
+ return cats2().map(g=>{
+  const k=g.k,cname=catLabel(k),cv=g.cv,mk=trends[k]||"",own=ownTrend(r=>r.c===k);
+  const st=g.e<8?"":standing(g,rate);
+  // A market check the seller picked wins; otherwise use their own recent enquiries.
+  const src=mk?"market":"own",t=mk||own.dir;
+  const P=dir=>{const o=(TP[src][dir])||{en:"",ur:"",ur_pk:""};return o;};
+  const up=P("up"),dn=P("down");
+  let v,en,ur,ur_pk;
+  if(g.e<8){
+   if(t==="up"){
+    v="test";
+    en=`${cname} is new for you (${g.e} enquiries so far), but ${up.en}. Make a small test batch and keep counting enquiries.`;
+    ur=`${cname} aap ke liye naya hai (abhi ${g.e} enquiries), lekin ${up.ur}. Chhoti test batch banayein aur enquiries ginti rakhein.`;
+    ur_pk=`${cname} آپ کے لیے نیا ہے (اب تک ${g.e} پوچھ گچھ)، لیکن ${up.ur_pk}۔ چھوٹی آزمائشی مقدار بنائیں اور پوچھ گچھ گنتے رہیں۔`;
+   }else{
+    v="wait";
+    en=`${cname}: only ${g.e} enquiries so far, too early to judge. Keep counting before you restock, or check the market trend below.`;
+    ur=`${cname}: abhi sirf ${g.e} enquiries hain, faisla karna jaldi hai. Naya stock lene se pehle ginti jari rakhein ya neeche market trend dekhein.`;
+    ur_pk=`${cname}: ابھی صرف ${g.e} پوچھ گچھ ہیں، فیصلہ کرنا جلدی ہے۔ نیا اسٹاک لینے سے پہلے گنتی جاری رکھیں یا نیچے مارکیٹ کا رجحان دیکھیں۔`;
+   }
+  }else if(st==="near"){
+   if(t==="up"){
+    v="more";
+    en=`${cname} converts at ${cv}%, close to your shop average (${avg}%), and ${up.en}. Make a little more.`;
+    ur=`${cname} ${cv}% convert hoti hai, shop ke average (${avg}%) ke qareeb, aur ${up.ur}. Thora zyada banayein.`;
+    ur_pk=`${cname} کی تبدیلی ${cv}% ہے، دکان کے اوسط (${avg}%) کے قریب، اور ${up.ur_pk}۔ تھوڑا زیادہ بنائیں۔`;
+   }else if(t==="down"){
+    v="test";
+    en=`${cname} converts at ${cv}%, close to your shop average (${avg}%), but ${dn.en}. Make a smaller batch than usual.`;
+    ur=`${cname} ${cv}% convert hoti hai, shop ke average (${avg}%) ke qareeb, lekin ${dn.ur}. Normal se chhoti batch banayein.`;
+    ur_pk=`${cname} کی تبدیلی ${cv}% ہے، دکان کے اوسط (${avg}%) کے قریب، مگر ${dn.ur_pk}۔ معمول سے کم مقدار تیار کریں۔`;
+   }else{
+    v="keep";
+    en=`${cname} converts at ${cv}%, close to your shop average (${avg}%). Keep making the same amount and keep counting.`;
+    ur=`${cname} ${cv}% convert hoti hai, shop ke average (${avg}%) ke qareeb. Utni hi miqdaar banate rahein aur ginti jari rakhein.`;
+    ur_pk=`${cname} کی تبدیلی ${cv}% ہے، جو دکان کے اوسط (${avg}%) کے قریب ہے۔ اتنی ہی مقدار بناتے رہیں اور گنتی جاری رکھیں۔`;
+   }
+  }else if(st==="above"){
+   if(t==="down"){
+    v="test";
+    en=`${cname} sells well for you (${cv}% convert), but ${dn.en}. Make a smaller batch than usual.`;
+    ur=`${cname} aap ke liye achi bik rahi hai (${cv}% convert), lekin ${dn.ur}. Normal se chhoti batch banayein.`;
+    ur_pk=`${cname} آپ کے ہاں اچھی فروخت ہو رہی ہے (${cv}% تبدیلی)، مگر ${dn.ur_pk}۔ معمول سے کم مقدار تیار کریں۔`;
+   }else{
+    v="more";
+    en=`${cname} converts at ${cv}% (shop average ${avg}%)${t==="up"?" and "+up.en:""}. Safe to make more.`;
+    ur=`${cname} ${cv}% convert hoti hai (shop ka average ${avg}%)${t==="up"?" aur "+up.ur:""}. Zyada banana mehfooz hai.`;
+    ur_pk=`${cname} کی تبدیلی ${cv}% ہے (دکان کا اوسط ${avg}%)${t==="up"?" اور "+up.ur_pk:""}۔ مزید بنانا محفوظ ہے۔`;
+   }
+  }else if(t==="up"){
+   v="test";
+   en=`${cname} converts at only ${cv}% (average ${avg}%), though ${up.en}. Try a small batch with a lower price or better photos.`;
+   ur=`${cname} sirf ${cv}% convert hoti hai (average ${avg}%), halanke ${up.ur}. Kam qeemat ya behtar photos ke saath chhoti batch try karein.`;
+   ur_pk=`${cname} صرف ${cv}% فروخت ہوتی ہے (اوسط ${avg}%)، حالانکہ ${up.ur_pk}۔ کم قیمت یا بہتر تصاویر کے ساتھ چھوٹی مقدار آزمائیں۔`;
+  }else{
+   v="hold";
+   en=`${cname} converts at only ${cv}% (average ${avg}%). Don’t make more yet. Try a lower price or better photos first.`;
+   ur=`${cname} sirf ${cv}% convert hoti hai (average ${avg}%). Abhi zyada na banayein. Pehle kam qeemat ya behtar photos try karein.`;
+   ur_pk=`${cname} صرف ${cv}% فروخت ہوتی ہے (اوسط ${avg}%)۔ ابھی مزید نہ بنائیں۔ پہلے کم قیمت یا بہتر تصاویر آزمائیں۔`;
+  }
+  return{k,v,en,ur,ur_pk,e:g.e,t:mk,own};
+ });
+}
+
+// One-glance plan at the top: categories grouped by what to do, ready to share.
+const PLAN_ORDER=["more","test","keep","hold","wait"];
+const PLAN_ICON={more:"✅",test:"🧪",keep:"➖",hold:"⏸️",wait:"⏳"};
+function planGroups(ds){
+ return PLAN_ORDER.map(v=>({v,names:ds.filter(d=>d.v===v).map(d=>catLabel(d.k))})).filter(g=>g.names.length);
+}
+function planBasis(){const E=rows.filter(r=>r.t==="e").length,S=rows.length-E;return T(I18N.planBasis).replace("{e}",E).replace("{s}",S);}
+function planText(ds){
+ const sep=lang==="ur_pk"?"، ":", ";
+ return "MarketSignal · "+T(I18N.planTitle)+"\n\n"+
+  planGroups(ds).map(g=>`${PLAN_ICON[g.v]} ${T(VD[g.v])}: ${g.names.join(sep)}`).join("\n")+
+  "\n\n"+planBasis();
+}
+function planCard(ds){
+ const sep=lang==="ur_pk"?"، ":", ";
+ const wa="https://wa.me/?text="+encodeURIComponent(planText(ds));
+ return `<div class="card plan"><div class="planHead"><b>${esc(T(I18N.planTitle))}</b><span class="hint">${esc(planBasis())}</span></div>`+
+  planGroups(ds).map(g=>`<div class="planRow"><span class="pill ${g.v}">${esc(T(VD[g.v]))}</span><span>${esc(g.names.join(sep))}</span></div>`).join("")+
+  `<div class="planAct"><a class="btn" id="bWa" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">${esc(T(I18N.shareWa))}</a><button class="ghost" id="bCopy">${esc(T(I18N.copy))}</button></div></div>`;
+}
+let lastPlan="";
+
+function dcard(d){
+ return `<div class="card ins vc ${d.v==="hold"?"wn":""}"><div class="vh"><b>${esc(catLabel(d.k))}</b><span class="pill ${d.v}">${esc(T(VD[d.v]))}</span></div><p>${esc(T(d))}</p><span class="tag">${esc(conf(d.e))}</span>${d.t?` <span class="tag">${esc(T(I18N.marketLbl))}: ${esc(T(TL[d.t]))}</span>`:""}${d.own.dir?` <span class="tag" title="${esc(T(I18N.ownTip))}">${esc(T(I18N.ownLbl))}: ${esc(T(TL[d.own.dir]))} (${d.own.recent} / ${d.own.prev})</span>`:""}</div>`;
+}
+
+function mcheck(){
+ return `<div class="card">`+cats2().map(g=>`<div class="mc"><b>${esc(catLabel(g.k))}</b> <a href="https://trends.google.com/trends/explore?geo=PK&amp;q=${encodeURIComponent(g.k)}" target="_blank" rel="noopener noreferrer">${esc(T(I18N.openTrends))}</a><select data-c="${esc(g.k)}" aria-label="${esc(T(I18N.marketLbl)+": "+catLabel(g.k))}">`+[["",T(I18N.notChecked)],["up",T(TL.up)],["flat",T(TL.flat)],["down",T(TL.down)]].map(([v,l])=>`<option value="${v}"${(trends[g.k]||"")===v?" selected":""}>${esc(l)}</option>`).join("")+`</select></div>`).join("")+`<p class="hint">${esc(T(I18N.trendHint))}</p></div>`;
+}
+
+function renderCategoriesSelect(){
+ const sel=$("#fc"),prev=sel.value;
+ sel.innerHTML=`<option value="">${esc(T(I18N.phCat))}</option>`+
+  CATEGORIES.map(c=>`<option value="${esc(c.k)}">${esc(T(c))}</option>`).join("")+
+  `<option value="__custom__">${esc(T(I18N.customOpt))}</option>`;
+ if(prev)sel.value=prev;
+ $("#fcCustom").hidden=sel.value!=="__custom__";
+}
+
+function renderChrome(){
+ const isRtl=lang==="ur_pk";
+ document.documentElement.dir=isRtl?"rtl":"ltr";
+ document.documentElement.lang=isRtl?"ur":"en";
+ $("#lang").value=lang;
+ $("#backHome").textContent=T(I18N.back);
+ $("#sub").textContent=T(I18N.tagline);
+ const stepsEl=$("#stepsBar");
+ stepsEl.innerHTML=T(I18N.steps).map(s=>`<span>${esc(s)}</span>`).join("");
+ $("#bSample").textContent=T(I18N.sampleBtn);
+ $("#bClear").textContent=T(I18N.clearBtn);
+ $("#bAdd").textContent=T(I18N.addBtn);
+ $("#formHint").innerHTML=T(I18N.formHint);
+ $("#fp").placeholder=T(I18N.phProd);
+ $("#fcCustom").placeholder=T(I18N.phCustomCat);
+ $("#fr").placeholder=T(I18N.phPrice);
+ $("#csvSum").textContent=T(I18N.csvSum);
+ $("#csvHint").textContent=T(I18N.csvHint);
+ $("#csvBtn").textContent=T(I18N.csvBtn);
+ $("#bExport").textContent=T(I18N.exportBtn);
+ $("#toastUndo").textContent=T(I18N.undo);
+ $("#footHint").textContent=T(I18N.footHint);
+ renderCategoriesSelect();
+}
+
+function render(){
+ try{
+  renderChrome();
+  renderTally();
+  const o=$("#out");
+  if(!rows.length&&!prods.length){
+   o.innerHTML=`<div class="card">${esc(T(I18N.noData))}</div>`;
+   return;
+  }
+  makeBands();
+  const E=rows.filter(r=>r.t==="e").length,S=rows.length-E;
+  const ins=insights(),cats=grp(r=>r.c).sort((a,b)=>b.e-a.e),bs=grp(band).sort((a,b)=>a.k-b.k);
+  const mx=Math.max(...cats.map(g=>g.e),1),mb=Math.max(...bs.map(g=>g.e),1);
+  o.innerHTML=(sample?`<div class="banner">${esc(T(I18N.sampleBanner))}</div>`:"")+
+   `<div class="stats"><div class="card stat"><b>${E}</b><span>${esc(T(I18N.enquiries))}</span></div><div class="card stat"><b>${S}</b><span>${esc(T(I18N.sales))}</span></div><div class="card stat"><b>${pct(S,E)}%</b><span>${esc(T(I18N.convRate))}</span></div></div>`+
+   (()=>{const ds=decide();lastPlan=planText(ds);return planCard(ds)+`<h2>${esc(T(I18N.secDecide))}</h2>${ds.map(dcard).join("")}`;})()+
+   `<h2>${esc(T(I18N.secInsights))}</h2>`+
+   (ins.length?ins.map(i=>`<div class="card ins ${i.w?"wn":""}"><p>${esc(T(i))}</p><span class="tag">${esc(conf(i.n))}</span></div>`).join(""):`<div class="card">${esc(T(I18N.need8))}</div>`)+
+   `<h2>${esc(T(I18N.secWeeks))}</h2>${weeksCard()}`+
+   `<h2>${esc(T(I18N.secCat))}</h2><div class="card scroll">${bars(cats,mx,g=>catLabel(g.k)+" ("+g.e+" / "+g.s+")")}<p class="hint">${esc(T(I18N.barHint))}</p></div>`+
+   `<h2>${esc(T(I18N.secPrice))}</h2><div class="card scroll">${bars(bs,mb,g=>bandName(g.k))}</div>`+
+   `<h2>${esc(T(I18N.secMarket))}</h2>${mcheck()}`;
+ }catch(err){
+  console.error("Render error:",err);
+  say(T(I18N.errUnexpected));
+ }
+}
+
+$("#bSample").onclick=()=>{try{loadSample();}catch(e){console.error(e);say(T(I18N.errUnexpected));}};
+$("#bClear").onclick=()=>{try{
+ if(!rows.length&&!prods.length)return;
+ const before=snap();
+ rows=[];prods=[];trends=Object.create(null);sample=false;say();save();render();
+ offerUndo(before,T(I18N.cleared));
+}catch(e){console.error(e);say(T(I18N.errUnexpected));}};
+function toast(msg){
+ undoSnap=null;clearTimeout(undoTimer);
+ $("#toastMsg").textContent=msg;$("#toastUndo").hidden=true;$("#toast").hidden=false;
+ undoTimer=setTimeout(hideToast,2500);
+}
+$("#out").addEventListener("click",e=>{
+ if(!e.target.closest("#bCopy"))return;
+ const done=()=>toast(T(I18N.copied));
+ const fallback=()=>{const t=document.createElement("textarea");t.value=lastPlan;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(_){}t.remove();};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(lastPlan).then(done,fallback);else fallback();
+});
+$("#toastUndo").onclick=()=>{try{doUndo();}catch(e){console.error(e);say(T(I18N.errUnexpected));}};
+$("#bExport").onclick=()=>{try{exportCSV();}catch(e){console.error(e);say(T(I18N.errUnexpected));}};
+$("#lang").onchange=e=>{
+ const val=e.target.value;
+ lang=VALID_LANGS.has(val)?val:"en";
+ save();render();
+};
+$("#fc").onchange=e=>{
+ const custom=e.target.value==="__custom__";
+ $("#fcCustom").hidden=!custom;
+ if(custom)$("#fcCustom").focus();
+};
+
+$("#file").onchange=e=>{
+ try{
+  const f=e.target.files&&e.target.files[0];
+  e.target.value="";
+  if(!f)return;
+  if(!/\.csv$/i.test(f.name)&&f.type&&!f.type.includes("csv")&&!f.type.startsWith("text/")){
+   say(T(I18N.errFileType));return;
+  }
+  if(f.size===0){say(T(I18N.errCsvCols));return;}
+  if(f.size>MAX_CSV_BYTES){say(T(I18N.errFileSize));return;}
+  const r=new FileReader();
+  r.onerror=()=>{say(T(I18N.errFileRead));};
+  r.onabort=()=>{say(T(I18N.errFileRead));};
+  r.onload=()=>{
+   try{
+    const res=parseCSV(String(r.result||""));
+    if(!res||(!res.rows.length&&!res.prods.length)){say(T(I18N.errCsvCols));return;}
+    const before=snap(),hadData=rows.length||prods.length;
+    rows=res.rows.sort((a,b)=>(a.d||0)-(b.d||0));prods=res.prods;trends=Object.create(null);sample=false;
+    say(res.skipped?T(I18N.csvSkipped).replace("{n}",String(res.skipped)):"");
+    save();render();
+    if(hadData)offerUndo(before,T(I18N.imported));
+   }catch(err){
+    console.error("CSV parse error:",err);
+    say(T(I18N.errCsvCols));
+   }
+  };
+  r.readAsText(f);
+ }catch(err){
+  console.error("File select error:",err);
+  say(T(I18N.errFileRead));
+ }
+};
+
+$("#bAdd").onclick=()=>{
+ try{
+  const p=$("#fp").value.trim();
+  const selC=$("#fc").value;
+  const c=(selC==="__custom__"?$("#fcCustom").value:selC).trim();
+  const rawPr=$("#fr").value.trim();
+  const pr=rawPr===""?NaN:parseFloat(rawPr);
+  if($("#fr").validity&&$("#fr").validity.badInput){say(T(I18N.errPrice));return;}
+  if(!p||!c||rawPr===""){say(T(I18N.errFill));return;}
+  if(!Number.isFinite(pr)||pr<0||pr>100000000){say(T(I18N.errPrice));return;}
+  if(sample){rows=[];prods=[];trends=Object.create(null);sample=false;}
+  syncProds();
+  if(prods.some(x=>x.p.toLowerCase()===p.toLowerCase())){say(T(I18N.errDup));return;}
+  prods.push({p:p.slice(0,80),c:c.slice(0,60),pr});
+  $("#fp").value="";$("#fc").value="";$("#fcCustom").value="";$("#fcCustom").hidden=true;$("#fr").value="";
+  say();save();render();
+ }catch(err){
+  console.error("Add product error:",err);
+  say(T(I18N.errUnexpected));
+ }
+};
+
+$("#tally").onclick=e=>{
+ try{
+  const d=e.target.closest("button[data-del]");
+  if(d){
+   const di=Number(d.dataset.del);
+   if(!Number.isInteger(di)||di<0||di>=prods.length)return;
+   const before=snap(),name=prods[di].p;
+   rows=rows.filter(r=>r.p!==name);
+   prods.splice(di,1);
+   save();render();
+   offerUndo(before,T(I18N.removed).replace("{p}",name));
+   $("#toastUndo").focus();
+   return;
+  }
+  const b=e.target.closest("button[data-a]");
+  if(!b)return;
+  const idx=Number(b.dataset.i);
+  if(!Number.isInteger(idx)||idx<0||idx>=prods.length)return;
+  const x=prods[idx],t=b.dataset.a[0],act=b.dataset.a;
+  if(t!=="e"&&t!=="s")return;
+  try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}
+  if(act[1]==="+"){
+   rows.push({p:x.p,c:x.c,pr:x.pr,t,d:Date.now()});
+  }else{
+   let k=-1;
+   for(let j=rows.length-1;j>=0;j--){if(rows[j].p===x.p&&rows[j].t===t){k=j;break;}}
+   if(k>=0)rows.splice(k,1);
+  }
+  save();render();
+  // keep keyboard / screen-reader position after the redraw
+  const same=$(`#tally button[data-a="${act}"][data-i="${idx}"]`);
+  const alt=$(`#tally button[data-a="${t}+"][data-i="${idx}"]`);
+  (same&&!same.disabled?same:alt)?.focus();
+ }catch(err){
+  console.error("Tally error:",err);
+  say(T(I18N.errUnexpected));
+ }
+};
+
+$("#out").onchange=e=>{
+ try{
+  const s=e.target.closest("select[data-c]");
+  if(!s)return;
+  const val=s.value;
+  if(val==="up"||val==="flat"||val==="down")trends[s.dataset.c]=val;
+  else delete trends[s.dataset.c];
+  save();render();
+ }catch(err){
+  console.error("Trend update error:",err);
+  say(T(I18N.errUnexpected));
+ }
+};
+
+window.addEventListener("error",e=>{
+ // Ignore errors from browser extensions or other scripts; only react to this page's own code.
+ const here=location.href.split("#")[0];
+ if(!e.filename||e.filename.split("#")[0]!==here)return;
+ console.error("Unhandled error:",e.error||e.message);
+ say(T(I18N.errUnexpected));
+});
+
+load();
+if(!rows.length&&!prods.length)loadSample();
+else render();
+})();
+</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>
